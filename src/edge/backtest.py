@@ -84,6 +84,40 @@ def _swap_charge_pips(
     return float(total), count
 
 
+def _first_exit_event(
+    prices: np.ndarray,
+    signals: np.ndarray,
+    gap_before: np.ndarray,
+    gap_after: np.ndarray,
+    contaminated: np.ndarray,
+    entry: int,
+    final: int,
+    direction: int,
+    stop: float,
+    target: float,
+) -> int:
+    """Find the first possible exit; original scalar loop decides the fill.
+
+    Skip only rows with no exit predicate. The scalar resolver still handles
+    precedence, gap blocks, exact price, opposite-signal next open and costs.
+    This vectorized scan is CPU-only; no future values influence the signal.
+    """
+    q = prices[entry:final + 1]
+    events = (
+        (gap_before[entry:final + 1] & ~gap_after[entry - 1:final])
+        | contaminated[entry:final + 1]
+        | gap_after[entry:final + 1]
+        | (signals[entry:final + 1] == -direction)
+    )
+    if direction == 1:
+        events |= (q[:, 0] <= stop) | (q[:, 0] >= target) | (q[:, 2] <= stop) | (q[:, 1] >= target)
+    else:
+        events |= (q[:, 0] >= stop) | (q[:, 0] <= target) | (q[:, 1] >= stop) | (q[:, 2] <= target)
+    # A timeout or end of data always resolves the final observed row.
+    events[-1] = True
+    return entry + int(np.argmax(events))
+
+
 def run_backtest(
     frame: pd.DataFrame,
     signal: pd.Series,
@@ -93,6 +127,7 @@ def run_backtest(
     execution: ExecutionConfig,
     risk: RiskConfig,
     settings: BacktestSettings,
+    event_search: bool = False,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Single-position OHLC simulation with conservative same-bar stop handling.
 
@@ -200,7 +235,20 @@ def run_backtest(
 
     i = 0
     n = len(frame)
+    # Precompute the next executable signal for sparse programs only. This
+    # bypasses rows that the reference would skip before touching trade state.
+    next_signal = None
+    if event_search and n > 1:
+        candidates = np.flatnonzero((signals[:-1] != 0) & ~gap_contaminated[:-1])
+        if len(candidates) <= (n - 1) // 5:
+            locations = np.full(n, n - 1, dtype=np.int64)
+            locations[candidates] = candidates
+            next_signal = np.minimum.accumulate(locations[::-1])[::-1]
     while i < n - 1:
+        if next_signal is not None:
+            i = int(next_signal[i])
+            if i >= n - 1:
+                break
         direction = int(signals[i])
         if direction == 0 or gap_contaminated[i]:
             i += 1
@@ -259,7 +307,13 @@ def run_backtest(
         gap_exit_assumption: str | None = None
         final_k = min(n - 1, entry_idx + settings.max_holding_bars - 1)
 
-        for k in range(entry_idx, final_k + 1):
+        first_k = entry_idx
+        if next_signal is not None and final_k - entry_idx >= 20:
+            first_k = _first_exit_event(
+                exit_quote_prices, signals, gap_before, gap_after,
+                gap_contaminated, entry_idx, final_k, direction, stop_price, target_price,
+            )
+        for k in range(first_k, final_k + 1):
             # A raw source candle can be complete and executable while still
             # ending immediately before an unobserved interval. If a position
             # reaches a post-gap candle without seeing the paired gap_after
