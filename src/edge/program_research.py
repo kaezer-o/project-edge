@@ -4,6 +4,7 @@ import hashlib
 import json
 from dataclasses import replace
 from pathlib import Path
+from typing import Callable
 
 import numpy as np
 import pandas as pd
@@ -186,12 +187,14 @@ def _training_fitness(
     price_basis: str,
     min_train_trades: int,
     aggregate_result: tuple[dict[str, object], pd.DataFrame] | None = None,
+    signal_evaluator: Callable[[pd.DataFrame, StrategyProgram], pd.Series] | None = None,
 ) -> tuple[float, dict[str, object], dict[str, object]]:
     """Score aggregate training results and three unseen-within-training eras."""
     if aggregate_result is None:
         aggregate_metrics, _ = _evaluate(
             frame, program, execution=execution, risk=risk,
             pip_size=pip_size, price_basis=price_basis,
+            signal=signal_evaluator(frame, program) if signal_evaluator else None,
         )
     else:
         aggregate_metrics, _ = aggregate_result
@@ -209,6 +212,7 @@ def _training_fitness(
         metrics, _ = _evaluate(
             window, program, execution=execution, risk=risk,
             pip_size=pip_size, price_basis=price_basis,
+            signal=signal_evaluator(window, program) if signal_evaluator else None,
         )
         score = _fitness(
             metrics,

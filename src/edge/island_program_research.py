@@ -813,6 +813,8 @@ def _run_signature(
     seed: int,
     min_train_trades: int,
     min_validation_trades: int,
+    signal_backend: str = "pandas",
+    verify_torch_signals: bool = True,
 ) -> str:
     digest = hashlib.sha256()
     digest.update(pd.util.hash_pandas_object(source_data, index=True).values.tobytes())
@@ -836,6 +838,10 @@ def _run_signature(
         "structural_motif_taxonomy_version": 1,
         "population_motif_telemetry_version": 1,
     }
+    if signal_backend != "pandas":
+        payload["signal_backend"] = signal_backend
+        payload["verify_torch_signals"] = verify_torch_signals
+        payload["tensor_backend_version"] = 1
     encoded = json.dumps(payload, sort_keys=True, separators=(",", ":"), default=str)
     return hashlib.sha256(encoded.encode("utf-8")).hexdigest()
 
@@ -861,9 +867,15 @@ def run_island_program_research(
     run_final_test: bool = False,
     finalist_similarity_threshold: float | None = None,
     finalist_limit: int = 50,
+    signal_backend: str = "pandas",
+    verify_torch_signals: bool = True,
 ) -> dict[str, object]:
     """Run resumable multi-island program evolution; only training reaches the evaluator."""
     research_started = time.perf_counter()
+    if signal_backend not in {"pandas", "torch-cpu", "torch-cuda"}:
+        raise ValueError("Unsupported signal backend")
+    if run_final_test and signal_backend != "pandas" and not verify_torch_signals:
+        raise ValueError("Final holdout is disabled for unverified tensor research")
     if generations < 1:
         raise ValueError("generations must be at least one")
     if finalist_similarity_threshold is not None and not 0.0 <= finalist_similarity_threshold <= 1.0:
@@ -889,14 +901,30 @@ def run_island_program_research(
         seed=seed,
         min_train_trades=min_train_trades,
         min_validation_trades=min_validation_trades,
+        signal_backend=signal_backend,
+        verify_torch_signals=verify_torch_signals,
     )
+
+    tensor_evaluators = []
+    if signal_backend != "pandas":
+        from .torch_signals import TorchSignalEvaluator
+        partitions = [train, *(train.iloc[indices] for indices in np.array_split(np.arange(len(train)), 3))]
+        tensor_evaluators = [TorchSignalEvaluator(part, signal_backend.removeprefix("torch-"), verify=verify_torch_signals) for part in partitions]
+
+    def training_signal(frame, program):
+        if not tensor_evaluators:
+            return evaluate_program(program, frame)
+        for evaluator in tensor_evaluators:
+            if frame.index.equals(evaluator.frame.index):
+                return evaluator(program)
+        raise RuntimeError("Tensor evaluator received an unexpected training partition")
 
     training_results: OrderedDict[str, tuple[float, dict[str, object], dict[str, object]]] = OrderedDict()
     training_result_cache_limit = max(256, config.islands * config.population_per_island * 4)
 
     def evaluate(genome: dict[str, object]) -> tuple[float, dict[str, object]]:
         program = StrategyProgram.from_dict(genome)
-        signal = evaluate_program(program, train)
+        signal = training_signal(train, program)
         aggregate_result = _evaluate(
             train,
             program,
@@ -915,6 +943,7 @@ def run_island_program_research(
             price_basis=price_basis,
             min_train_trades=min_train_trades,
             aggregate_result=aggregate_result,
+            signal_evaluator=training_signal if tensor_evaluators else None,
         )
         fingerprint = program.fingerprint()
         training_results[fingerprint] = (score, metrics, robustness)
@@ -1139,6 +1168,11 @@ def run_island_program_research(
         },
         "runtime": {
             "generation": result.generation,
+            "signal_backend": signal_backend,
+            "torch_signal_parity_verification": verify_torch_signals if tensor_evaluators else None,
+            "tensor_program_evaluations": sum(e.programs_evaluated for e in tensor_evaluators),
+            "tensor_rolling_reference_calls": sum(e.rolling_reference_calls for e in tensor_evaluators),
+            "execution_backend": "cpu-reference",
             "checkpoint": str(Path(checkpoint_path)),
             "resumed": resume,
             "islands": config.islands,
