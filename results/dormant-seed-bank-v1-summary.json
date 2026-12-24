@@ -1,0 +1,1605 @@
+{
+  "protocol_sha256": "7adfebb45bda500f527308d0c987c8bac72af05551ffc0fed3e7e01753387ac7",
+  "script_sha256": "57eee713a064af632a2c4fa713550dd8687de9ed262cb7ea5630f0964cd10eed",
+  "pairs": [
+    {
+      "scenario": "recurrent",
+      "seed": 4101,
+      "baseline": {
+        "endpoint": {
+          "phase1_quality": 0.9111111111111112,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 0,
+          "wall_seconds": 0.08074464599940256
+        }
+      },
+      "immigrant": {
+        "endpoint": {
+          "phase1_quality": 0.9083333333333333,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 36,
+          "wall_seconds": 0.06230625799980771
+        }
+      },
+      "seed_bank": {
+        "endpoint": {
+          "phase1_quality": 0.9083333333333333,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 33,
+          "random_immigrants": 3,
+          "wall_seconds": 0.08961411599921121
+        }
+      }
+    },
+    {
+      "scenario": "recurrent",
+      "seed": 4102,
+      "baseline": {
+        "endpoint": {
+          "phase1_quality": 0.8833333333333333,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 0,
+          "wall_seconds": 0.0654229950005174
+        }
+      },
+      "immigrant": {
+        "endpoint": {
+          "phase1_quality": 0.8805555555555556,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 36,
+          "wall_seconds": 0.06682614799956355
+        }
+      },
+      "seed_bank": {
+        "endpoint": {
+          "phase1_quality": 0.8805555555555556,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 33,
+          "random_immigrants": 3,
+          "wall_seconds": 0.1211653069995009
+        }
+      }
+    },
+    {
+      "scenario": "recurrent",
+      "seed": 4103,
+      "baseline": {
+        "endpoint": {
+          "phase1_quality": 0.89,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 0,
+          "wall_seconds": 0.07250236100026086
+        }
+      },
+      "immigrant": {
+        "endpoint": {
+          "phase1_quality": 0.89,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 36,
+          "wall_seconds": 0.07434751100026915
+        }
+      },
+      "seed_bank": {
+        "endpoint": {
+          "phase1_quality": 0.89,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 33,
+          "random_immigrants": 3,
+          "wall_seconds": 0.10681952799950523
+        }
+      }
+    },
+    {
+      "scenario": "recurrent",
+      "seed": 4104,
+      "baseline": {
+        "endpoint": {
+          "phase1_quality": 0.9277777777777777,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 0,
+          "wall_seconds": 0.06826212200030568
+        }
+      },
+      "immigrant": {
+        "endpoint": {
+          "phase1_quality": 0.9277777777777777,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 36,
+          "wall_seconds": 0.07457771499957744
+        }
+      },
+      "seed_bank": {
+        "endpoint": {
+          "phase1_quality": 0.9277777777777777,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 33,
+          "random_immigrants": 3,
+          "wall_seconds": 0.08062163600061467
+        }
+      }
+    },
+    {
+      "scenario": "recurrent",
+      "seed": 4105,
+      "baseline": {
+        "endpoint": {
+          "phase1_quality": 0.9,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 0,
+          "wall_seconds": 0.07505693300026905
+        }
+      },
+      "immigrant": {
+        "endpoint": {
+          "phase1_quality": 0.8972222222222221,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 36,
+          "wall_seconds": 0.06674219200067455
+        }
+      },
+      "seed_bank": {
+        "endpoint": {
+          "phase1_quality": 0.8972222222222221,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 33,
+          "random_immigrants": 3,
+          "wall_seconds": 0.09230051699978503
+        }
+      }
+    },
+    {
+      "scenario": "recurrent",
+      "seed": 4106,
+      "baseline": {
+        "endpoint": {
+          "phase1_quality": 0.9055555555555554,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 0,
+          "wall_seconds": 0.07327524300035293
+        }
+      },
+      "immigrant": {
+        "endpoint": {
+          "phase1_quality": 0.9055555555555554,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 36,
+          "wall_seconds": 0.06927940599962312
+        }
+      },
+      "seed_bank": {
+        "endpoint": {
+          "phase1_quality": 0.9055555555555554,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 33,
+          "random_immigrants": 3,
+          "wall_seconds": 0.09177557899965905
+        }
+      }
+    },
+    {
+      "scenario": "recurrent",
+      "seed": 4107,
+      "baseline": {
+        "endpoint": {
+          "phase1_quality": 0.9444444444444444,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 0,
+          "wall_seconds": 0.08008316599989485
+        }
+      },
+      "immigrant": {
+        "endpoint": {
+          "phase1_quality": 0.9444444444444444,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 36,
+          "wall_seconds": 0.06943571899955714
+        }
+      },
+      "seed_bank": {
+        "endpoint": {
+          "phase1_quality": 0.9444444444444444,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 33,
+          "random_immigrants": 3,
+          "wall_seconds": 0.0970130240002618
+        }
+      }
+    },
+    {
+      "scenario": "recurrent",
+      "seed": 4108,
+      "baseline": {
+        "endpoint": {
+          "phase1_quality": 0.8944444444444445,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 0,
+          "wall_seconds": 0.07109282199962763
+        }
+      },
+      "immigrant": {
+        "endpoint": {
+          "phase1_quality": 0.8916666666666668,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 36,
+          "wall_seconds": 0.0699534550003591
+        }
+      },
+      "seed_bank": {
+        "endpoint": {
+          "phase1_quality": 0.8916666666666668,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 33,
+          "random_immigrants": 3,
+          "wall_seconds": 0.10043939299976046
+        }
+      }
+    },
+    {
+      "scenario": "recurrent",
+      "seed": 4109,
+      "baseline": {
+        "endpoint": {
+          "phase1_quality": 0.9055555555555554,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 0,
+          "wall_seconds": 0.07369097500031785
+        }
+      },
+      "immigrant": {
+        "endpoint": {
+          "phase1_quality": 0.9055555555555554,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 36,
+          "wall_seconds": 0.10210402400025487
+        }
+      },
+      "seed_bank": {
+        "endpoint": {
+          "phase1_quality": 0.9055555555555554,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 33,
+          "random_immigrants": 3,
+          "wall_seconds": 0.09429031899981055
+        }
+      }
+    },
+    {
+      "scenario": "recurrent",
+      "seed": 4110,
+      "baseline": {
+        "endpoint": {
+          "phase1_quality": 0.9194444444444444,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 0,
+          "wall_seconds": 0.07994945799964626
+        }
+      },
+      "immigrant": {
+        "endpoint": {
+          "phase1_quality": 0.9194444444444444,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 36,
+          "wall_seconds": 0.07863134600029298
+        }
+      },
+      "seed_bank": {
+        "endpoint": {
+          "phase1_quality": 0.9194444444444444,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 33,
+          "random_immigrants": 3,
+          "wall_seconds": 0.1324820780000664
+        }
+      }
+    },
+    {
+      "scenario": "recurrent",
+      "seed": 4111,
+      "baseline": {
+        "endpoint": {
+          "phase1_quality": 0.9055555555555556,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 0,
+          "wall_seconds": 0.07226527900002111
+        }
+      },
+      "immigrant": {
+        "endpoint": {
+          "phase1_quality": 0.9083333333333333,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 36,
+          "wall_seconds": 0.05676179300007789
+        }
+      },
+      "seed_bank": {
+        "endpoint": {
+          "phase1_quality": 0.9083333333333333,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 33,
+          "random_immigrants": 3,
+          "wall_seconds": 0.08471603300040442
+        }
+      }
+    },
+    {
+      "scenario": "recurrent",
+      "seed": 4112,
+      "baseline": {
+        "endpoint": {
+          "phase1_quality": 0.9111111111111111,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 0,
+          "wall_seconds": 0.095656118000079
+        }
+      },
+      "immigrant": {
+        "endpoint": {
+          "phase1_quality": 0.9027777777777778,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 36,
+          "wall_seconds": 0.0943795940002019
+        }
+      },
+      "seed_bank": {
+        "endpoint": {
+          "phase1_quality": 0.9027777777777778,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 33,
+          "random_immigrants": 3,
+          "wall_seconds": 0.1101555979994373
+        }
+      }
+    },
+    {
+      "scenario": "recurrent",
+      "seed": 4113,
+      "baseline": {
+        "endpoint": {
+          "phase1_quality": 0.8805555555555558,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 0,
+          "wall_seconds": 0.060812644999714394
+        }
+      },
+      "immigrant": {
+        "endpoint": {
+          "phase1_quality": 0.8888888888888891,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 36,
+          "wall_seconds": 0.08407458900001075
+        }
+      },
+      "seed_bank": {
+        "endpoint": {
+          "phase1_quality": 0.8888888888888891,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 33,
+          "random_immigrants": 3,
+          "wall_seconds": 0.10310153600039484
+        }
+      }
+    },
+    {
+      "scenario": "recurrent",
+      "seed": 4114,
+      "baseline": {
+        "endpoint": {
+          "phase1_quality": 0.9444444444444445,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 0,
+          "wall_seconds": 0.06385645499995007
+        }
+      },
+      "immigrant": {
+        "endpoint": {
+          "phase1_quality": 0.9444444444444445,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 36,
+          "wall_seconds": 0.07774552800037782
+        }
+      },
+      "seed_bank": {
+        "endpoint": {
+          "phase1_quality": 0.9444444444444445,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 33,
+          "random_immigrants": 3,
+          "wall_seconds": 0.097282771999744
+        }
+      }
+    },
+    {
+      "scenario": "recurrent",
+      "seed": 4115,
+      "baseline": {
+        "endpoint": {
+          "phase1_quality": 0.8855555555555557,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 0,
+          "wall_seconds": 0.059525273999497585
+        }
+      },
+      "immigrant": {
+        "endpoint": {
+          "phase1_quality": 0.8883333333333334,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 36,
+          "wall_seconds": 0.06088236499999766
+        }
+      },
+      "seed_bank": {
+        "endpoint": {
+          "phase1_quality": 0.8883333333333334,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 33,
+          "random_immigrants": 3,
+          "wall_seconds": 0.0887397400001646
+        }
+      }
+    },
+    {
+      "scenario": "recurrent",
+      "seed": 4116,
+      "baseline": {
+        "endpoint": {
+          "phase1_quality": 0.9388888888888889,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 0,
+          "wall_seconds": 0.061634446999960346
+        }
+      },
+      "immigrant": {
+        "endpoint": {
+          "phase1_quality": 0.9388888888888889,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 36,
+          "wall_seconds": 0.06862494300003164
+        }
+      },
+      "seed_bank": {
+        "endpoint": {
+          "phase1_quality": 0.9388888888888889,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 1.0,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 33,
+          "random_immigrants": 3,
+          "wall_seconds": 0.08443898399946193
+        }
+      }
+    },
+    {
+      "scenario": "novel",
+      "seed": 4101,
+      "baseline": {
+        "endpoint": {
+          "phase1_quality": 0.9111111111111112,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 0,
+          "wall_seconds": 0.05551330500020413
+        }
+      },
+      "immigrant": {
+        "endpoint": {
+          "phase1_quality": 0.9083333333333333,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 36,
+          "wall_seconds": 0.06264249000014388
+        }
+      },
+      "seed_bank": {
+        "endpoint": {
+          "phase1_quality": 0.9083333333333333,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 33,
+          "random_immigrants": 3,
+          "wall_seconds": 0.11726831900068646
+        }
+      }
+    },
+    {
+      "scenario": "novel",
+      "seed": 4102,
+      "baseline": {
+        "endpoint": {
+          "phase1_quality": 0.8833333333333333,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 0,
+          "wall_seconds": 0.09358787200017105
+        }
+      },
+      "immigrant": {
+        "endpoint": {
+          "phase1_quality": 0.8805555555555556,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 36,
+          "wall_seconds": 0.05918517500049347
+        }
+      },
+      "seed_bank": {
+        "endpoint": {
+          "phase1_quality": 0.8805555555555556,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 33,
+          "random_immigrants": 3,
+          "wall_seconds": 0.10514050300025701
+        }
+      }
+    },
+    {
+      "scenario": "novel",
+      "seed": 4103,
+      "baseline": {
+        "endpoint": {
+          "phase1_quality": 0.89,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 0,
+          "wall_seconds": 0.07837219500015635
+        }
+      },
+      "immigrant": {
+        "endpoint": {
+          "phase1_quality": 0.89,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 36,
+          "wall_seconds": 0.09312041599969234
+        }
+      },
+      "seed_bank": {
+        "endpoint": {
+          "phase1_quality": 0.89,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 33,
+          "random_immigrants": 3,
+          "wall_seconds": 0.0843087330003982
+        }
+      }
+    },
+    {
+      "scenario": "novel",
+      "seed": 4104,
+      "baseline": {
+        "endpoint": {
+          "phase1_quality": 0.9277777777777777,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 0,
+          "wall_seconds": 0.06891559699943173
+        }
+      },
+      "immigrant": {
+        "endpoint": {
+          "phase1_quality": 0.9277777777777777,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 36,
+          "wall_seconds": 0.059991407999405055
+        }
+      },
+      "seed_bank": {
+        "endpoint": {
+          "phase1_quality": 0.9277777777777777,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 33,
+          "random_immigrants": 3,
+          "wall_seconds": 0.07741028599957644
+        }
+      }
+    },
+    {
+      "scenario": "novel",
+      "seed": 4105,
+      "baseline": {
+        "endpoint": {
+          "phase1_quality": 0.9,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 0,
+          "wall_seconds": 0.05036619000020437
+        }
+      },
+      "immigrant": {
+        "endpoint": {
+          "phase1_quality": 0.8972222222222221,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 36,
+          "wall_seconds": 0.04968305300008069
+        }
+      },
+      "seed_bank": {
+        "endpoint": {
+          "phase1_quality": 0.8972222222222221,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 33,
+          "random_immigrants": 3,
+          "wall_seconds": 0.06648174299971288
+        }
+      }
+    },
+    {
+      "scenario": "novel",
+      "seed": 4106,
+      "baseline": {
+        "endpoint": {
+          "phase1_quality": 0.9055555555555554,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 0,
+          "wall_seconds": 0.05263583499981905
+        }
+      },
+      "immigrant": {
+        "endpoint": {
+          "phase1_quality": 0.9055555555555554,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 36,
+          "wall_seconds": 0.05038504000003741
+        }
+      },
+      "seed_bank": {
+        "endpoint": {
+          "phase1_quality": 0.9055555555555554,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 33,
+          "random_immigrants": 3,
+          "wall_seconds": 0.07289961700007552
+        }
+      }
+    },
+    {
+      "scenario": "novel",
+      "seed": 4107,
+      "baseline": {
+        "endpoint": {
+          "phase1_quality": 0.9444444444444444,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 0,
+          "wall_seconds": 0.05402152599981491
+        }
+      },
+      "immigrant": {
+        "endpoint": {
+          "phase1_quality": 0.9444444444444444,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 36,
+          "wall_seconds": 0.04794778999985283
+        }
+      },
+      "seed_bank": {
+        "endpoint": {
+          "phase1_quality": 0.9444444444444444,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 33,
+          "random_immigrants": 3,
+          "wall_seconds": 0.07099185100014438
+        }
+      }
+    },
+    {
+      "scenario": "novel",
+      "seed": 4108,
+      "baseline": {
+        "endpoint": {
+          "phase1_quality": 0.8944444444444445,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 0,
+          "wall_seconds": 0.06090004699944984
+        }
+      },
+      "immigrant": {
+        "endpoint": {
+          "phase1_quality": 0.8916666666666668,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 36,
+          "wall_seconds": 0.06075672899987694
+        }
+      },
+      "seed_bank": {
+        "endpoint": {
+          "phase1_quality": 0.8916666666666668,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 33,
+          "random_immigrants": 3,
+          "wall_seconds": 0.0935391389994038
+        }
+      }
+    },
+    {
+      "scenario": "novel",
+      "seed": 4109,
+      "baseline": {
+        "endpoint": {
+          "phase1_quality": 0.9055555555555554,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 0,
+          "wall_seconds": 0.061779196000316006
+        }
+      },
+      "immigrant": {
+        "endpoint": {
+          "phase1_quality": 0.9055555555555554,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 36,
+          "wall_seconds": 0.05451497600006405
+        }
+      },
+      "seed_bank": {
+        "endpoint": {
+          "phase1_quality": 0.9055555555555554,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 33,
+          "random_immigrants": 3,
+          "wall_seconds": 0.08591116000025067
+        }
+      }
+    },
+    {
+      "scenario": "novel",
+      "seed": 4110,
+      "baseline": {
+        "endpoint": {
+          "phase1_quality": 0.9194444444444444,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 0,
+          "wall_seconds": 0.06135459399956744
+        }
+      },
+      "immigrant": {
+        "endpoint": {
+          "phase1_quality": 0.9194444444444444,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 36,
+          "wall_seconds": 0.0692989809995197
+        }
+      },
+      "seed_bank": {
+        "endpoint": {
+          "phase1_quality": 0.9194444444444444,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 33,
+          "random_immigrants": 3,
+          "wall_seconds": 0.0883899360005671
+        }
+      }
+    },
+    {
+      "scenario": "novel",
+      "seed": 4111,
+      "baseline": {
+        "endpoint": {
+          "phase1_quality": 0.9055555555555556,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 0,
+          "wall_seconds": 0.06741072800014081
+        }
+      },
+      "immigrant": {
+        "endpoint": {
+          "phase1_quality": 0.9083333333333333,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 36,
+          "wall_seconds": 0.05859599999985221
+        }
+      },
+      "seed_bank": {
+        "endpoint": {
+          "phase1_quality": 0.9083333333333333,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 33,
+          "random_immigrants": 3,
+          "wall_seconds": 0.09159788499982824
+        }
+      }
+    },
+    {
+      "scenario": "novel",
+      "seed": 4112,
+      "baseline": {
+        "endpoint": {
+          "phase1_quality": 0.9111111111111111,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 0,
+          "wall_seconds": 0.06572493400017265
+        }
+      },
+      "immigrant": {
+        "endpoint": {
+          "phase1_quality": 0.9027777777777778,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 36,
+          "wall_seconds": 0.06260202900011791
+        }
+      },
+      "seed_bank": {
+        "endpoint": {
+          "phase1_quality": 0.9027777777777778,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 33,
+          "random_immigrants": 3,
+          "wall_seconds": 0.08514913799990609
+        }
+      }
+    },
+    {
+      "scenario": "novel",
+      "seed": 4113,
+      "baseline": {
+        "endpoint": {
+          "phase1_quality": 0.8805555555555558,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 0,
+          "wall_seconds": 0.06271538600049098
+        }
+      },
+      "immigrant": {
+        "endpoint": {
+          "phase1_quality": 0.8888888888888891,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 36,
+          "wall_seconds": 0.08908208699995157
+        }
+      },
+      "seed_bank": {
+        "endpoint": {
+          "phase1_quality": 0.8888888888888891,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 33,
+          "random_immigrants": 3,
+          "wall_seconds": 0.09613411600003019
+        }
+      }
+    },
+    {
+      "scenario": "novel",
+      "seed": 4114,
+      "baseline": {
+        "endpoint": {
+          "phase1_quality": 0.9444444444444445,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 0,
+          "wall_seconds": 0.05277452000063931
+        }
+      },
+      "immigrant": {
+        "endpoint": {
+          "phase1_quality": 0.9444444444444445,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 36,
+          "wall_seconds": 0.05739326200000505
+        }
+      },
+      "seed_bank": {
+        "endpoint": {
+          "phase1_quality": 0.9444444444444445,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 33,
+          "random_immigrants": 3,
+          "wall_seconds": 0.08435587400072109
+        }
+      }
+    },
+    {
+      "scenario": "novel",
+      "seed": 4115,
+      "baseline": {
+        "endpoint": {
+          "phase1_quality": 0.8855555555555557,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 0,
+          "wall_seconds": 0.06316930699995282
+        }
+      },
+      "immigrant": {
+        "endpoint": {
+          "phase1_quality": 0.8883333333333334,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 36,
+          "wall_seconds": 0.058115827999245084
+        }
+      },
+      "seed_bank": {
+        "endpoint": {
+          "phase1_quality": 0.8883333333333334,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 33,
+          "random_immigrants": 3,
+          "wall_seconds": 0.08279557100013335
+        }
+      }
+    },
+    {
+      "scenario": "novel",
+      "seed": 4116,
+      "baseline": {
+        "endpoint": {
+          "phase1_quality": 0.9388888888888889,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 0,
+          "wall_seconds": 0.06064701899958891
+        }
+      },
+      "immigrant": {
+        "endpoint": {
+          "phase1_quality": 0.9388888888888889,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 0,
+          "random_immigrants": 36,
+          "wall_seconds": 0.061676779999288556
+        }
+      },
+      "seed_bank": {
+        "endpoint": {
+          "phase1_quality": 0.9388888888888889,
+          "phase2_quality": 0.8499999999999999,
+          "phase3_quality": 0.8499999999999999,
+          "phase3_occupancy": 1.0,
+          "evaluations": 2160,
+          "dormant_releases": 33,
+          "random_immigrants": 3,
+          "wall_seconds": 0.0822993760002646
+        }
+      }
+    }
+  ],
+  "summary": {
+    "recurrent": {
+      "baseline": {
+        "phase1_quality": {
+          "control_mean": 0.9092361111111111,
+          "bank_mean": 0.9088888888888889,
+          "mean_delta": -0.000347222222222221,
+          "median_delta": 0.0,
+          "positive": 3,
+          "zero": 8,
+          "negative": 5
+        },
+        "phase2_quality": {
+          "control_mean": 0.8499999999999999,
+          "bank_mean": 0.8499999999999999,
+          "mean_delta": 0.0,
+          "median_delta": 0.0,
+          "positive": 0,
+          "zero": 16,
+          "negative": 0
+        },
+        "phase3_quality": {
+          "control_mean": 1.0,
+          "bank_mean": 1.0,
+          "mean_delta": 0.0,
+          "median_delta": 0.0,
+          "positive": 0,
+          "zero": 16,
+          "negative": 0
+        },
+        "phase3_occupancy": {
+          "control_mean": 1.0,
+          "bank_mean": 1.0,
+          "mean_delta": 0.0,
+          "median_delta": 0.0,
+          "positive": 0,
+          "zero": 16,
+          "negative": 0
+        },
+        "evaluations": {
+          "control_mean": 2160.0,
+          "bank_mean": 2160.0,
+          "mean_delta": 0.0,
+          "median_delta": 0.0,
+          "positive": 0,
+          "zero": 16,
+          "negative": 0
+        },
+        "dormant_releases": {
+          "control_mean": 0.0,
+          "bank_mean": 33.0,
+          "mean_delta": 33.0,
+          "median_delta": 33.0,
+          "positive": 16,
+          "zero": 0,
+          "negative": 0
+        },
+        "random_immigrants": {
+          "control_mean": 0.0,
+          "bank_mean": 3.0,
+          "mean_delta": 3.0,
+          "median_delta": 3.0,
+          "positive": 16,
+          "zero": 0,
+          "negative": 0
+        },
+        "wall_seconds": {
+          "control_mean": 0.0721144336874886,
+          "bank_mean": 0.0984347599998614,
+          "mean_delta": 0.0263203263123728,
+          "median_delta": 0.02170194049949714,
+          "positive": 16,
+          "zero": 0,
+          "negative": 0
+        }
+      },
+      "immigrant": {
+        "phase1_quality": {
+          "control_mean": 0.9088888888888889,
+          "bank_mean": 0.9088888888888889,
+          "mean_delta": 0.0,
+          "median_delta": 0.0,
+          "positive": 0,
+          "zero": 16,
+          "negative": 0
+        },
+        "phase2_quality": {
+          "control_mean": 0.8499999999999999,
+          "bank_mean": 0.8499999999999999,
+          "mean_delta": 0.0,
+          "median_delta": 0.0,
+          "positive": 0,
+          "zero": 16,
+          "negative": 0
+        },
+        "phase3_quality": {
+          "control_mean": 1.0,
+          "bank_mean": 1.0,
+          "mean_delta": 0.0,
+          "median_delta": 0.0,
+          "positive": 0,
+          "zero": 16,
+          "negative": 0
+        },
+        "phase3_occupancy": {
+          "control_mean": 1.0,
+          "bank_mean": 1.0,
+          "mean_delta": 0.0,
+          "median_delta": 0.0,
+          "positive": 0,
+          "zero": 16,
+          "negative": 0
+        },
+        "evaluations": {
+          "control_mean": 2160.0,
+          "bank_mean": 2160.0,
+          "mean_delta": 0.0,
+          "median_delta": 0.0,
+          "positive": 0,
+          "zero": 16,
+          "negative": 0
+        },
+        "dormant_releases": {
+          "control_mean": 0.0,
+          "bank_mean": 33.0,
+          "mean_delta": 33.0,
+          "median_delta": 33.0,
+          "positive": 16,
+          "zero": 0,
+          "negative": 0
+        },
+        "random_immigrants": {
+          "control_mean": 36.0,
+          "bank_mean": 3.0,
+          "mean_delta": -33.0,
+          "median_delta": -33.0,
+          "positive": 0,
+          "zero": 0,
+          "negative": 16
+        },
+        "wall_seconds": {
+          "control_mean": 0.07354203662504233,
+          "bank_mean": 0.0984347599998614,
+          "mean_delta": 0.02489272337481907,
+          "median_delta": 0.02643309149925699,
+          "positive": 15,
+          "zero": 0,
+          "negative": 1
+        }
+      }
+    },
+    "novel": {
+      "baseline": {
+        "phase1_quality": {
+          "control_mean": 0.9092361111111111,
+          "bank_mean": 0.9088888888888889,
+          "mean_delta": -0.000347222222222221,
+          "median_delta": 0.0,
+          "positive": 3,
+          "zero": 8,
+          "negative": 5
+        },
+        "phase2_quality": {
+          "control_mean": 0.8499999999999999,
+          "bank_mean": 0.8499999999999999,
+          "mean_delta": 0.0,
+          "median_delta": 0.0,
+          "positive": 0,
+          "zero": 16,
+          "negative": 0
+        },
+        "phase3_quality": {
+          "control_mean": 0.8499999999999999,
+          "bank_mean": 0.8499999999999999,
+          "mean_delta": 0.0,
+          "median_delta": 0.0,
+          "positive": 0,
+          "zero": 16,
+          "negative": 0
+        },
+        "phase3_occupancy": {
+          "control_mean": 1.0,
+          "bank_mean": 1.0,
+          "mean_delta": 0.0,
+          "median_delta": 0.0,
+          "positive": 0,
+          "zero": 16,
+          "negative": 0
+        },
+        "evaluations": {
+          "control_mean": 2160.0,
+          "bank_mean": 2160.0,
+          "mean_delta": 0.0,
+          "median_delta": 0.0,
+          "positive": 0,
+          "zero": 16,
+          "negative": 0
+        },
+        "dormant_releases": {
+          "control_mean": 0.0,
+          "bank_mean": 33.0,
+          "mean_delta": 33.0,
+          "median_delta": 33.0,
+          "positive": 16,
+          "zero": 0,
+          "negative": 0
+        },
+        "random_immigrants": {
+          "control_mean": 0.0,
+          "bank_mean": 3.0,
+          "mean_delta": 3.0,
+          "median_delta": 3.0,
+          "positive": 16,
+          "zero": 0,
+          "negative": 0
+        },
+        "wall_seconds": {
+          "control_mean": 0.06311801568750752,
+          "bank_mean": 0.08654207793762225,
+          "mean_delta": 0.02342406225011473,
+          "median_delta": 0.02095806950046608,
+          "positive": 16,
+          "zero": 0,
+          "negative": 0
+        }
+      },
+      "immigrant": {
+        "phase1_quality": {
+          "control_mean": 0.9088888888888889,
+          "bank_mean": 0.9088888888888889,
+          "mean_delta": 0.0,
+          "median_delta": 0.0,
+          "positive": 0,
+          "zero": 16,
+          "negative": 0
+        },
+        "phase2_quality": {
+          "control_mean": 0.8499999999999999,
+          "bank_mean": 0.8499999999999999,
+          "mean_delta": 0.0,
+          "median_delta": 0.0,
+          "positive": 0,
+          "zero": 16,
+          "negative": 0
+        },
+        "phase3_quality": {
+          "control_mean": 0.8499999999999999,
+          "bank_mean": 0.8499999999999999,
+          "mean_delta": 0.0,
+          "median_delta": 0.0,
+          "positive": 0,
+          "zero": 16,
+          "negative": 0
+        },
+        "phase3_occupancy": {
+          "control_mean": 1.0,
+          "bank_mean": 1.0,
+          "mean_delta": 0.0,
+          "median_delta": 0.0,
+          "positive": 0,
+          "zero": 16,
+          "negative": 0
+        },
+        "evaluations": {
+          "control_mean": 2160.0,
+          "bank_mean": 2160.0,
+          "mean_delta": 0.0,
+          "median_delta": 0.0,
+          "positive": 0,
+          "zero": 16,
+          "negative": 0
+        },
+        "dormant_releases": {
+          "control_mean": 0.0,
+          "bank_mean": 33.0,
+          "mean_delta": 33.0,
+          "median_delta": 33.0,
+          "positive": 16,
+          "zero": 0,
+          "negative": 0
+        },
+        "random_immigrants": {
+          "control_mean": 36.0,
+          "bank_mean": 3.0,
+          "mean_delta": -33.0,
+          "median_delta": -33.0,
+          "positive": 0,
+          "zero": 0,
+          "negative": 16
+        },
+        "wall_seconds": {
+          "control_mean": 0.06218700274985167,
+          "bank_mean": 0.08654207793762225,
+          "mean_delta": 0.02435507518777058,
+          "median_delta": 0.022795585000039864,
+          "positive": 15,
+          "zero": 0,
+          "negative": 1
+        }
+      }
+    }
+  },
+  "gates": {
+    "recurrent_baseline_phase1": true,
+    "recurrent_baseline_phase3_gain": false,
+    "recurrent_baseline_phase3_pairs": false,
+    "recurrent_immigrant_phase1": true,
+    "recurrent_immigrant_phase3_gain": false,
+    "recurrent_immigrant_phase3_pairs": false,
+    "novel_baseline_phase1": true,
+    "novel_baseline_phase3": true,
+    "novel_immigrant_phase1": true,
+    "novel_immigrant_phase3": true,
+    "recurrent_occupancy": false,
+    "genuine_releases": true,
+    "equal_evaluations": true
+  },
+  "advance": false,
+  "full_report_sha256": "82a74edc2f7051acaa95897380ce6a17186c9a1d803452451e8136ada2b25c66"
+}
