@@ -12,6 +12,7 @@ import pandas as pd
 from .config import ExecutionConfig, RiskConfig, TIMEFRAME_SECONDS
 from .data import annotate_gaps, resample_ohlc
 from .features import FEATURE_COLUMNS, add_features
+from .lineage import Reproduction
 from .island_evolution import (
     IslandEvolutionConfig,
     run_island_evolution,
@@ -828,7 +829,7 @@ def _run_signature(
         "pip_size": pip_size,
         "price_basis": price_basis,
         "island_config": {k: v for k, v in config.__dict__.items()
-                          if k != "niche_elite_slots" or v},
+                          if k not in {"niche_elite_slots", "lineage_telemetry"} or v},
         "seed": seed,
         "min_train_trades": min_train_trades,
         "min_validation_trades": min_validation_trades,
@@ -841,6 +842,8 @@ def _run_signature(
     }
     if config.niche_elite_slots:
         payload["niche_version"] = 1
+    if config.lineage_telemetry:
+        payload["lineage_version"] = 1
     if signal_backend != "pandas":
         payload["signal_backend"] = signal_backend
         payload["verify_torch_signals"] = verify_torch_signals
@@ -976,14 +979,17 @@ def run_island_program_research(
         first: dict[str, object],
         second: dict[str, object],
         rng: np.random.Generator,
-    ) -> dict[str, object]:
+    ) -> dict[str, object] | Reproduction:
         parent_a = StrategyProgram.from_dict(first)
         parent_b = StrategyProgram.from_dict(second)
         if rng.random() < 0.55:
             child = crossover_programs(parent_a, parent_b, rng)
+            operation, slots = "crossover", (0, 1)
         else:
             child = mutate_program(parent_a, features, rng)
-        return canonicalize_program(child).to_dict()
+            operation, slots = "mutation", (0,)
+        genome = canonicalize_program(child).to_dict()
+        return Reproduction(genome, operation, slots) if config.lineage_telemetry else genome
 
     initial_populations = None
     initial_family_counts: dict[str, int] | None = None
@@ -1203,6 +1209,7 @@ def run_island_program_research(
             },
             "initial_strategy_family_counts": initial_family_counts,
             "available_strategy_families": list(available_strategy_families(features)),
+            **({"lineage_version": 1} if config.lineage_telemetry else {}),
             "generation_performance": result.runtime_metrics,
             "history": result.history,
         },

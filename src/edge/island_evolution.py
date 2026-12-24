@@ -9,6 +9,7 @@ from typing import Any, Callable
 
 import numpy as np
 
+from .lineage import Lineage, Reproduction
 from .training_checkpoint import load_training_checkpoint, save_training_checkpoint
 
 
@@ -16,7 +17,7 @@ Genome = dict[str, object]
 BehaviourDescriptor = dict[str, object]
 Evaluation = tuple[float, BehaviourDescriptor]
 Evaluator = Callable[[Genome], Evaluation]
-Reproducer = Callable[[Genome, Genome, np.random.Generator], Genome]
+Reproducer = Callable[[Genome, Genome, np.random.Generator], Genome | Reproduction]
 
 
 @dataclass(frozen=True)
@@ -31,8 +32,11 @@ class IslandEvolutionConfig:
     novelty_weight: float = 0.25
     minimum_family_elites: int = 2
     niche_elite_slots: int = 0
+    lineage_telemetry: bool = False
 
     def __post_init__(self) -> None:
+        if not isinstance(self.lineage_telemetry, bool):
+            raise ValueError("lineage_telemetry must be boolean")
         if self.islands < 2:
             raise ValueError("islands must be at least 2")
         if self.population_per_island < 4:
@@ -77,6 +81,7 @@ def _config_payload(config: IslandEvolutionConfig) -> dict[str, object]:
         "minimum_family_elites": config.minimum_family_elites,
         **({"niche_elite_slots": config.niche_elite_slots, "niche_version": 1}
            if config.niche_elite_slots else {}),
+        **({"lineage_version": 1} if config.lineage_telemetry else {}),
     }
 
 
@@ -435,6 +440,11 @@ def run_island_evolution(
         generation = 0
         history: list[dict[str, object]] = []
 
+    lineage = None
+    if config.lineage_telemetry:
+        lineage = (Lineage.restore(runtime_state.get("lineage"), config.islands, config.population_per_island)
+                   if resume else Lineage.founders(config.islands, config.population_per_island))
+
     evaluation_cache: dict[str, Evaluation] = {}
     runtime_metrics: list[dict[str, float | int]] = []
     phase_stats: dict[str, float | int] = {}
@@ -502,6 +512,9 @@ def run_island_evolution(
                 }
                 for index, genome in enumerate(population)
             ]
+            if lineage is not None:
+                for row, individual in zip(rows, lineage.ids[island_index]):
+                    row["individual_id"] = individual
             evaluated_islands.append(rows)
             island_novelty.append(novelty)
             best_index = int(np.argmax(fitness))
@@ -613,7 +626,8 @@ def run_island_evolution(
         next_islands: list[list[Genome]] = []
         protected_elite_counts: list[int] = []
         niche_retention: list[dict[str, object]] = []
-        for rows, rng in zip(evaluated_islands, rngs):
+        transition = lineage.start(generation) if lineage is not None else None
+        for island_index, (rows, rng) in enumerate(zip(evaluated_islands, rngs)):
             ranked = sorted(
                 rows, key=lambda row: float(row["selection_score"]), reverse=True
             )
@@ -629,6 +643,8 @@ def run_island_evolution(
                 if behaviour in next_behaviours:
                     return
                 next_population.append(_json_copy(row["genome"]))
+                if transition is not None:
+                    transition.retain(island_index, row["individual_id"])
                 next_behaviours.add(behaviour)
                 families = set(row["descriptor"]["families"])
                 # A multi-family genome is explicitly hybrid and cannot
@@ -749,20 +765,27 @@ def run_island_evolution(
                 })
             protected_elite_counts.append(len(next_population))
 
-            def select_parent() -> Genome:
+            def select_parent() -> dict[str, object]:
                 count = min(config.tournament_size, len(ranked))
                 indices = rng.choice(len(ranked), size=count, replace=False)
                 winner = max(
                     (ranked[int(index)] for index in indices),
                     key=lambda row: float(row["selection_score"]),
                 )
-                return _json_copy(winner["genome"])
+                return winner
 
             while len(next_population) < config.population_per_island:
                 child: Genome | None = None
                 child_behaviour = ""
                 for _attempt in range(12):
-                    proposed = reproduce(select_parent(), select_parent(), rng)
+                    first, second = select_parent(), select_parent()
+                    proposed = reproduce(_json_copy(first["genome"]), _json_copy(second["genome"]), rng)
+                    # Generic callbacks expose tournament winners only. Do not infer an operator.
+                    parent_slots = (0, 1)
+                    operation = "unknown_selected_parents"
+                    if isinstance(proposed, Reproduction):
+                        parent_slots, operation = proposed.parent_slots, proposed.operation
+                        proposed = proposed.genome
                     if not isinstance(proposed, dict):
                         raise ValueError("reproduce must return a genome dictionary")
                     proposed = _json_copy(proposed)
@@ -774,6 +797,14 @@ def run_island_evolution(
                         break
                 if child is None:
                     raise RuntimeError("Reproduction failed to produce a child")
+                if transition is not None:
+                    parents = (first["individual_id"], second["individual_id"])
+                    selected = [parents[i] for i in parent_slots]
+                    fingerprint = _fingerprint(child)
+                    matches = sorted({parents[i] for i in parent_slots
+                                      if _fingerprint((first, second)[i]["genome"]) == fingerprint})
+                    transition.birth(island_index, selected, operation, fingerprint,
+                                     _attempt + 1, matches)
                 next_population.append(child)
                 next_behaviours.add(child_behaviour)
             next_islands.append(next_population)
@@ -786,10 +817,7 @@ def run_island_evolution(
         if generation % config.migration_interval == 0:
             migration_started = time.perf_counter()
             migrants = [
-                [
-                    _json_copy(row["genome"])
-                    for row in _select_diverse_rows(rows, config.migrants_per_island)
-                ]
+                _select_diverse_rows(rows, config.migrants_per_island)
                 for rows in evaluated_islands
             ]
             for target_index, target_population in enumerate(next_islands):
@@ -803,7 +831,8 @@ def run_island_evolution(
                     protected_elite_counts[target_index] - 1,
                     -1,
                 ))
-                for migrant in incoming:
+                for source_row in incoming:
+                    migrant = _json_copy(source_row["genome"])
                     if not replaceable:
                         break
                     migrant_descriptor = cached_evaluation(migrant)[1]
@@ -816,10 +845,18 @@ def run_island_evolution(
                     )
                     existing_behaviours.discard(removed_behaviour)
                     target_population[replace_index] = migrant
+                    if transition is not None:
+                        transition.migrate((target_index - 1) % config.islands, target_index,
+                                           replace_index, source_row["individual_id"], _fingerprint(migrant))
                     existing_behaviours.add(migrant_behaviour)
             phase_stats["migration_seconds"] = float(phase_stats["migration_seconds"]) + (
                 time.perf_counter() - migration_started
             )
+        if transition is not None:
+            history[-1]["lineage"] = transition.finish()
+            history[-1]["lineage"]["evaluated_fingerprints"] = [
+                [_fingerprint(row["genome"]) for row in rows] for rows in evaluated_islands
+            ]
         islands = next_islands
 
         checkpoint_started = time.perf_counter()
@@ -833,6 +870,7 @@ def run_island_evolution(
                 "config": expected_config,
                 "archives": archives,
                 "island_rng_states": [rng.bit_generator.state for rng in rngs],
+                **({"lineage": lineage.state()} if lineage is not None else {}),
             },
             history=history,
         )

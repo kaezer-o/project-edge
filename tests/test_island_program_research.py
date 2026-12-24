@@ -936,3 +936,32 @@ def test_validation_check_rejects_non_finite_expectancy_and_profit_factor(monkey
     assert all(not stress["pass"] for stress in result["cost_stress"])
     assert result["pass"] is False
     assert result["strict_pass"] is False
+
+
+def test_program_lineage_records_real_operators_without_altering_evolution(tmp_path):
+    from dataclasses import replace
+
+    base = IslandEvolutionConfig(islands=2, population_per_island=8,
+                                 elite_count=1, tournament_size=2,
+                                 migration_interval=1, migrants_per_island=1,
+                                 minimum_family_elites=0, niche_elite_slots=1)
+    def run(name, enabled):
+        return run_island_program_research(
+            raw_frame=_market_frame(), timeframe="M15", source_timeframe="M15",
+            symbol="EURUSD", execution=ExecutionConfig(), risk=RiskConfig(),
+            pip_size=0.0001, price_basis="mid", seed=73,
+            min_train_trades=1, min_validation_trades=1, generations=3,
+            checkpoint_path=tmp_path / f"{name}.json", output_dir=tmp_path / name,
+            config=replace(base, lineage_telemetry=enabled))
+    plain = run("plain", False)
+    traced = run("trace", True)
+    assert plain["candidates"] == traced["candidates"]
+    assert plain["winner"] == traced["winner"]
+    assert plain["final_test"] is traced["final_test"] is None
+    assert [{k: v for k, v in row.items() if k != "lineage"}
+            for row in traced["runtime"]["history"]] == plain["runtime"]["history"]
+    assert traced["runtime"]["lineage_version"] == 1
+    operations = {e["operation"] for row in traced["runtime"]["history"]
+                  for e in row["lineage"]["events"]}
+    assert {"mutation", "crossover"} <= operations
+    assert "unknown_selected_parents" not in operations
