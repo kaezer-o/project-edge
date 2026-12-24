@@ -827,7 +827,8 @@ def _run_signature(
         "risk": risk.__dict__,
         "pip_size": pip_size,
         "price_basis": price_basis,
-        "island_config": config.__dict__,
+        "island_config": {k: v for k, v in config.__dict__.items()
+                          if k != "niche_elite_slots" or v},
         "seed": seed,
         "min_train_trades": min_train_trades,
         "min_validation_trades": min_validation_trades,
@@ -838,6 +839,8 @@ def _run_signature(
         "structural_motif_taxonomy_version": 1,
         "population_motif_telemetry_version": 1,
     }
+    if config.niche_elite_slots:
+        payload["niche_version"] = 1
     if signal_backend != "pandas":
         payload["signal_backend"] = signal_backend
         payload["verify_torch_signals"] = verify_torch_signals
@@ -905,6 +908,11 @@ def run_island_program_research(
         verify_torch_signals=verify_torch_signals,
     )
 
+    niches = None
+    if config.niche_elite_slots:
+        from .niche_selection import TrainingNiches
+        niches = TrainingNiches(train)
+
     tensor_evaluators = []
     if signal_backend != "pandas":
         from .torch_signals import TorchSignalEvaluator
@@ -960,6 +968,8 @@ def run_island_program_research(
             signal=signal,
             trades=aggregate_result[1],
         )
+        if niches is not None:
+            descriptor["niche_scores"] = niches.scores(aggregate_result[1]) if score > 0 else {}
         return float(score), descriptor
 
     def reproduce(
@@ -1182,6 +1192,8 @@ def run_island_program_research(
             "migrants_per_island": config.migrants_per_island,
             "novelty_weight": config.novelty_weight,
             "minimum_family_elites": config.minimum_family_elites,
+            **({"niche_elite_slots": config.niche_elite_slots,
+                "niche_habitat_model": niches.model.to_dict()} if niches else {}),
             "phase_wall_seconds": {
                 "evolution": float(evolution_wall_seconds),
                 "finalist_selection": float(finalist_selection_wall_seconds),

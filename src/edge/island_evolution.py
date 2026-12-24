@@ -30,6 +30,7 @@ class IslandEvolutionConfig:
     archive_capacity: int = 256
     novelty_weight: float = 0.25
     minimum_family_elites: int = 2
+    niche_elite_slots: int = 0
 
     def __post_init__(self) -> None:
         if self.islands < 2:
@@ -48,6 +49,9 @@ class IslandEvolutionConfig:
             raise ValueError("novelty_weight must be between 0 and 1")
         if self.minimum_family_elites < 0:
             raise ValueError("minimum_family_elites must be non-negative")
+        if (not isinstance(self.niche_elite_slots, int) or isinstance(self.niche_elite_slots, bool)
+                or not 0 <= self.niche_elite_slots <= self.population_per_island // 4):
+            raise ValueError("niche_elite_slots must not exceed a quarter of the island")
 
 
 @dataclass
@@ -71,6 +75,8 @@ def _config_payload(config: IslandEvolutionConfig) -> dict[str, object]:
         "archive_capacity": config.archive_capacity,
         "novelty_weight": config.novelty_weight,
         "minimum_family_elites": config.minimum_family_elites,
+        **({"niche_elite_slots": config.niche_elite_slots, "niche_version": 1}
+           if config.niche_elite_slots else {}),
     }
 
 
@@ -197,7 +203,7 @@ def _validate_descriptor(descriptor: BehaviourDescriptor) -> BehaviourDescriptor
     if (
         not isinstance(descriptor, dict)
         or not required.issubset(descriptor)
-        or set(descriptor) - (required | {"structure"})
+        or set(descriptor) - (required | {"structure", "niche_scores"})
     ):
         raise ValueError("Behaviour descriptor has an invalid schema")
     rates = descriptor["rates"]
@@ -265,6 +271,15 @@ def _validate_descriptor(descriptor: BehaviourDescriptor) -> BehaviourDescriptor
     result = {"rates": list(map(float, rates)), "trades": sorted(trades), "signal_fingerprint": signal_fingerprint, "behaviour_fingerprint": behaviour_fingerprint, "families": sorted(set(families))}
     if structure is not None:
         result["structure"] = _json_copy(structure)
+    if "niche_scores" in descriptor:
+        scores = descriptor["niche_scores"]
+        if not isinstance(scores, dict) or any(
+            not isinstance(k, str) or not k or not isinstance(v, (int, float))
+            or isinstance(v, bool) or not np.isfinite(v) or v <= 0
+            for k, v in scores.items()
+        ):
+            raise ValueError("Invalid niche scores")
+        result["niche_scores"] = dict(sorted(scores.items()))
     return result
 
 
@@ -597,6 +612,7 @@ def run_island_evolution(
         reproduction_started = time.perf_counter()
         next_islands: list[list[Genome]] = []
         protected_elite_counts: list[int] = []
+        niche_retention: list[dict[str, object]] = []
         for rows, rng in zip(evaluated_islands, rngs):
             ranked = sorted(
                 rows, key=lambda row: float(row["selection_score"]), reverse=True
@@ -682,6 +698,55 @@ def run_island_evolution(
                     if len(next_population) >= config.population_per_island:
                         break
 
+            # Habitat resources are limited. Protect only qualified specialists
+            # that win a local competition; leave room for births.
+            # Scarce habitats choose first, then conservative worst-era return.
+            if config.niche_elite_slots:
+                eligible = [row for row in elites if float(row["fitness"]) > 0
+                            and row["descriptor"].get("niche_scores")]
+                represented = {
+                    niche for row in eligible
+                    if row["descriptor"]["behaviour_fingerprint"] in next_behaviours
+                    for niche in row["descriptor"]["niche_scores"]
+                }
+                niches = sorted({niche for row in eligible
+                                 for niche in row["descriptor"]["niche_scores"]})
+                retained = []
+                limit = min(config.niche_elite_slots, max(
+                    0, config.population_per_island * 3 // 4 - len(next_population)
+                ))
+                counts = {n: len({row["descriptor"]["behaviour_fingerprint"]
+                                  for row in eligible if n in row["descriptor"]["niche_scores"]})
+                          for n in niches}
+                for niche in sorted(niches, key=lambda n: (counts[n], n)):
+                    if len(retained) >= limit:
+                        break
+                    contenders = [row for row in eligible
+                                  if niche in row["descriptor"]["niche_scores"]]
+                    if not contenders:
+                        continue
+                    best = max(contenders, key=lambda row: (
+                        row["descriptor"]["niche_scores"][niche], row["fitness"]
+                    ))
+                    # Existing generalists qualify as habitat champions only if
+                    # they actually win that niche's local competition.
+                    if best["descriptor"]["behaviour_fingerprint"] in next_behaviours:
+                        continue
+                    retain_elite(best)
+                    represented.update(best["descriptor"]["niche_scores"])
+                    retained.append({"niche": niche, "score": best["descriptor"]["niche_scores"][niche],
+                                     "genome": _fingerprint(best["genome"])})
+                previous = (history[-2].get("island_niche_resources", [])
+                            if len(history) > 1 else [])
+                prior_index = len(niche_retention)
+                previously_occupied = set(previous[prior_index]["eligible_counts"]) if previous else set()
+                niche_retention.append({
+                    "eligible_counts": counts,
+                    "lost_qualified_niches": sorted(previously_occupied - set(niches)),
+                    "new_qualified_niches": sorted(set(niches) - previously_occupied),
+                    "represented_niches": sorted(represented),
+                    "additional_retained": retained,
+                })
             protected_elite_counts.append(len(next_population))
 
             def select_parent() -> Genome:
@@ -712,6 +777,8 @@ def run_island_evolution(
                 next_population.append(child)
                 next_behaviours.add(child_behaviour)
             next_islands.append(next_population)
+        if config.niche_elite_slots:
+            history[-1]["island_niche_resources"] = niche_retention
         phase_stats["reproduction_seconds"] = float(phase_stats["reproduction_seconds"]) + (
             time.perf_counter() - reproduction_started
         )

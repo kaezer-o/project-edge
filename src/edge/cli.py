@@ -294,6 +294,7 @@ def _parser() -> argparse.ArgumentParser:
     evolve_islands.add_argument("--migrants-per-island", type=int, default=2)
     evolve_islands.add_argument("--novelty-weight", type=float, default=0.25)
     evolve_islands.add_argument("--minimum-family-elites", type=int, default=2, help="minimum retained representatives per recognizable strategy family in each island")
+    evolve_islands.add_argument("--niche-elite-slots", type=int, default=0, help="experimental training-only habitat specialist resources, at most a quarter of each island")
     evolve_islands.add_argument("--finalist-similarity-threshold", type=float, default=None, help="optional training-only directional-signal and executed-trade-path Jaccard filter for the final shortlist; e.g. 0.95")
     evolve_islands.add_argument("--finalist-limit", type=int, default=100, help="maximum number of training-ranked finalists; default: 100")
     evolve_islands.add_argument("--signal-backend", choices=["pandas", "torch-cpu", "torch-cuda"], default="pandas", help="experimental tensor training signal backend; execution and validation stay CPU")
@@ -402,6 +403,7 @@ def main() -> None:
             migrants_per_island=args.migrants_per_island,
             novelty_weight=args.novelty_weight,
             minimum_family_elites=args.minimum_family_elites,
+            niche_elite_slots=args.niche_elite_slots,
         )
         report = run_island_program_research(
             frame,
