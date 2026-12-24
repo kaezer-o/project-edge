@@ -1,0 +1,1098 @@
+{
+  "protocol_sha256": "e790fbce9fa7b623c7eed4006fa63ea0469c45194dde8a447e1d80fa473fdc41",
+  "script_sha256": "514943a63743cf35540eb5d327852be843a16d4b539e0dcc75bb8dbb5b3b4e10",
+  "pairs": [
+    {
+      "scenario": "static",
+      "seed": 3101,
+      "baseline": {
+        "endpoint": {
+          "occupancy": 2.0,
+          "quality": 1.0,
+          "recovery": 1.0,
+          "kinship": 0.30905777319916533,
+          "unchanged": 945,
+          "crossovers": 1232
+        }
+      },
+      "variant": {
+        "endpoint": {
+          "occupancy": 3.0,
+          "quality": 1.0,
+          "recovery": 1.0,
+          "kinship": 0.23602255735918282,
+          "unchanged": 839,
+          "crossovers": 1232
+        }
+      }
+    },
+    {
+      "scenario": "static",
+      "seed": 3102,
+      "baseline": {
+        "endpoint": {
+          "occupancy": 2.0,
+          "quality": 1.0,
+          "recovery": 1.0,
+          "kinship": 0.3172823517371172,
+          "unchanged": 1015,
+          "crossovers": 1229
+        }
+      },
+      "variant": {
+        "endpoint": {
+          "occupancy": 2.0,
+          "quality": 1.0,
+          "recovery": 1.0,
+          "kinship": 0.22513046060222058,
+          "unchanged": 934,
+          "crossovers": 1229
+        }
+      }
+    },
+    {
+      "scenario": "static",
+      "seed": 3103,
+      "baseline": {
+        "endpoint": {
+          "occupancy": 2.0,
+          "quality": 1.0,
+          "recovery": 1.0,
+          "kinship": 0.30279081013098885,
+          "unchanged": 948,
+          "crossovers": 1239
+        }
+      },
+      "variant": {
+        "endpoint": {
+          "occupancy": 2.0,
+          "quality": 1.0,
+          "recovery": 1.0,
+          "kinship": 0.23063726970790513,
+          "unchanged": 938,
+          "crossovers": 1239
+        }
+      }
+    },
+    {
+      "scenario": "static",
+      "seed": 3104,
+      "baseline": {
+        "endpoint": {
+          "occupancy": 2.0,
+          "quality": 1.0,
+          "recovery": 1.0,
+          "kinship": 0.3226286157918598,
+          "unchanged": 982,
+          "crossovers": 1250
+        }
+      },
+      "variant": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 1.0,
+          "recovery": 1.0,
+          "kinship": 0.20559045778513674,
+          "unchanged": 1037,
+          "crossovers": 1250
+        }
+      }
+    },
+    {
+      "scenario": "static",
+      "seed": 3105,
+      "baseline": {
+        "endpoint": {
+          "occupancy": 2.0,
+          "quality": 1.0,
+          "recovery": 1.0,
+          "kinship": 0.3176833392920496,
+          "unchanged": 945,
+          "crossovers": 1197
+        }
+      },
+      "variant": {
+        "endpoint": {
+          "occupancy": 2.0,
+          "quality": 1.0,
+          "recovery": 1.0,
+          "kinship": 0.22397161151196002,
+          "unchanged": 777,
+          "crossovers": 1197
+        }
+      }
+    },
+    {
+      "scenario": "static",
+      "seed": 3106,
+      "baseline": {
+        "endpoint": {
+          "occupancy": 3.0,
+          "quality": 1.0,
+          "recovery": 1.0,
+          "kinship": 0.2891333826435923,
+          "unchanged": 849,
+          "crossovers": 1227
+        }
+      },
+      "variant": {
+        "endpoint": {
+          "occupancy": 3.0,
+          "quality": 1.0,
+          "recovery": 1.0,
+          "kinship": 0.2378347413862433,
+          "unchanged": 812,
+          "crossovers": 1227
+        }
+      }
+    },
+    {
+      "scenario": "static",
+      "seed": 3107,
+      "baseline": {
+        "endpoint": {
+          "occupancy": 2.0,
+          "quality": 1.0,
+          "recovery": 1.0,
+          "kinship": 0.2984745466500956,
+          "unchanged": 906,
+          "crossovers": 1199
+        }
+      },
+      "variant": {
+        "endpoint": {
+          "occupancy": 2.0,
+          "quality": 1.0,
+          "recovery": 1.0,
+          "kinship": 0.2340329531887442,
+          "unchanged": 912,
+          "crossovers": 1199
+        }
+      }
+    },
+    {
+      "scenario": "static",
+      "seed": 3108,
+      "baseline": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 1.0,
+          "recovery": 1.0,
+          "kinship": 0.301104112507524,
+          "unchanged": 984,
+          "crossovers": 1234
+        }
+      },
+      "variant": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 1.0,
+          "recovery": 1.0,
+          "kinship": 0.2100750185427516,
+          "unchanged": 949,
+          "crossovers": 1234
+        }
+      }
+    },
+    {
+      "scenario": "static",
+      "seed": 3109,
+      "baseline": {
+        "endpoint": {
+          "occupancy": 2.0,
+          "quality": 1.0,
+          "recovery": 1.0,
+          "kinship": 0.3097670900179608,
+          "unchanged": 1024,
+          "crossovers": 1253
+        }
+      },
+      "variant": {
+        "endpoint": {
+          "occupancy": 2.0,
+          "quality": 1.0,
+          "recovery": 1.0,
+          "kinship": 0.2293807522884592,
+          "unchanged": 927,
+          "crossovers": 1253
+        }
+      }
+    },
+    {
+      "scenario": "static",
+      "seed": 3110,
+      "baseline": {
+        "endpoint": {
+          "occupancy": 2.0,
+          "quality": 1.0,
+          "recovery": 1.0,
+          "kinship": 0.3245655029908411,
+          "unchanged": 996,
+          "crossovers": 1233
+        }
+      },
+      "variant": {
+        "endpoint": {
+          "occupancy": 2.0,
+          "quality": 1.0,
+          "recovery": 1.0,
+          "kinship": 0.22367309625211926,
+          "unchanged": 819,
+          "crossovers": 1233
+        }
+      }
+    },
+    {
+      "scenario": "static",
+      "seed": 3111,
+      "baseline": {
+        "endpoint": {
+          "occupancy": 2.0,
+          "quality": 1.0,
+          "recovery": 1.0,
+          "kinship": 0.32788322768845735,
+          "unchanged": 975,
+          "crossovers": 1279
+        }
+      },
+      "variant": {
+        "endpoint": {
+          "occupancy": 2.0,
+          "quality": 1.0,
+          "recovery": 1.0,
+          "kinship": 0.2321500048304685,
+          "unchanged": 947,
+          "crossovers": 1279
+        }
+      }
+    },
+    {
+      "scenario": "static",
+      "seed": 3112,
+      "baseline": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 1.0,
+          "recovery": 1.0,
+          "kinship": 0.30377966762647063,
+          "unchanged": 1037,
+          "crossovers": 1257
+        }
+      },
+      "variant": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 1.0,
+          "recovery": 1.0,
+          "kinship": 0.22365715028877692,
+          "unchanged": 1017,
+          "crossovers": 1257
+        }
+      }
+    },
+    {
+      "scenario": "static",
+      "seed": 3113,
+      "baseline": {
+        "endpoint": {
+          "occupancy": 2.0,
+          "quality": 1.0,
+          "recovery": 1.0,
+          "kinship": 0.2984844248523761,
+          "unchanged": 853,
+          "crossovers": 1261
+        }
+      },
+      "variant": {
+        "endpoint": {
+          "occupancy": 2.0,
+          "quality": 1.0,
+          "recovery": 1.0,
+          "kinship": 0.22924959371536027,
+          "unchanged": 863,
+          "crossovers": 1261
+        }
+      }
+    },
+    {
+      "scenario": "static",
+      "seed": 3114,
+      "baseline": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 1.0,
+          "recovery": 1.0,
+          "kinship": 0.31739955493387584,
+          "unchanged": 992,
+          "crossovers": 1245
+        }
+      },
+      "variant": {
+        "endpoint": {
+          "occupancy": 2.0,
+          "quality": 1.0,
+          "recovery": 1.0,
+          "kinship": 0.23187592666810547,
+          "unchanged": 772,
+          "crossovers": 1245
+        }
+      }
+    },
+    {
+      "scenario": "static",
+      "seed": 3115,
+      "baseline": {
+        "endpoint": {
+          "occupancy": 2.0,
+          "quality": 1.0,
+          "recovery": 1.0,
+          "kinship": 0.3164193166379486,
+          "unchanged": 848,
+          "crossovers": 1181
+        }
+      },
+      "variant": {
+        "endpoint": {
+          "occupancy": 2.0,
+          "quality": 1.0,
+          "recovery": 1.0,
+          "kinship": 0.22624405636412098,
+          "unchanged": 833,
+          "crossovers": 1181
+        }
+      }
+    },
+    {
+      "scenario": "static",
+      "seed": 3116,
+      "baseline": {
+        "endpoint": {
+          "occupancy": 2.0,
+          "quality": 1.0,
+          "recovery": 1.0,
+          "kinship": 0.32642018719932603,
+          "unchanged": 1044,
+          "crossovers": 1253
+        }
+      },
+      "variant": {
+        "endpoint": {
+          "occupancy": 2.0,
+          "quality": 1.0,
+          "recovery": 1.0,
+          "kinship": 0.24308147559303594,
+          "unchanged": 994,
+          "crossovers": 1253
+        }
+      }
+    },
+    {
+      "scenario": "static",
+      "seed": 3117,
+      "baseline": {
+        "endpoint": {
+          "occupancy": 2.0,
+          "quality": 1.0,
+          "recovery": 1.0,
+          "kinship": 0.31237911341245495,
+          "unchanged": 926,
+          "crossovers": 1226
+        }
+      },
+      "variant": {
+        "endpoint": {
+          "occupancy": 3.0,
+          "quality": 1.0,
+          "recovery": 1.0,
+          "kinship": 0.2302356428919884,
+          "unchanged": 920,
+          "crossovers": 1226
+        }
+      }
+    },
+    {
+      "scenario": "static",
+      "seed": 3118,
+      "baseline": {
+        "endpoint": {
+          "occupancy": 2.0,
+          "quality": 1.0,
+          "recovery": 1.0,
+          "kinship": 0.33730311820367354,
+          "unchanged": 1002,
+          "crossovers": 1231
+        }
+      },
+      "variant": {
+        "endpoint": {
+          "occupancy": 2.0,
+          "quality": 1.0,
+          "recovery": 1.0,
+          "kinship": 0.261529291929634,
+          "unchanged": 969,
+          "crossovers": 1231
+        }
+      }
+    },
+    {
+      "scenario": "static",
+      "seed": 3119,
+      "baseline": {
+        "endpoint": {
+          "occupancy": 2.0,
+          "quality": 1.0,
+          "recovery": 1.0,
+          "kinship": 0.3223172853771645,
+          "unchanged": 954,
+          "crossovers": 1223
+        }
+      },
+      "variant": {
+        "endpoint": {
+          "occupancy": 2.0,
+          "quality": 1.0,
+          "recovery": 1.0,
+          "kinship": 0.23631248704042368,
+          "unchanged": 964,
+          "crossovers": 1223
+        }
+      }
+    },
+    {
+      "scenario": "static",
+      "seed": 3120,
+      "baseline": {
+        "endpoint": {
+          "occupancy": 2.0,
+          "quality": 1.0,
+          "recovery": 1.0,
+          "kinship": 0.3124527158966064,
+          "unchanged": 935,
+          "crossovers": 1238
+        }
+      },
+      "variant": {
+        "endpoint": {
+          "occupancy": 1.25,
+          "quality": 1.0,
+          "recovery": 1.0,
+          "kinship": 0.2347909437431482,
+          "unchanged": 858,
+          "crossovers": 1238
+        }
+      }
+    },
+    {
+      "scenario": "shift",
+      "seed": 3101,
+      "baseline": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 0.6999999999999998,
+          "recovery": 0.7,
+          "kinship": 0.31266415427495514,
+          "unchanged": 1002,
+          "crossovers": 1232
+        }
+      },
+      "variant": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 0.6999999999999998,
+          "recovery": 0.7,
+          "kinship": 0.23869892695244635,
+          "unchanged": 1001,
+          "crossovers": 1232
+        }
+      }
+    },
+    {
+      "scenario": "shift",
+      "seed": 3102,
+      "baseline": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 0.6999999999999998,
+          "recovery": 0.7,
+          "kinship": 0.3031658649550784,
+          "unchanged": 1051,
+          "crossovers": 1229
+        }
+      },
+      "variant": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 0.6999999999999998,
+          "recovery": 0.7,
+          "kinship": 0.20645933535678124,
+          "unchanged": 1005,
+          "crossovers": 1229
+        }
+      }
+    },
+    {
+      "scenario": "shift",
+      "seed": 3103,
+      "baseline": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 0.6999999999999998,
+          "recovery": 0.7,
+          "kinship": 0.31919907140659076,
+          "unchanged": 987,
+          "crossovers": 1239
+        }
+      },
+      "variant": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 0.6999999999999998,
+          "recovery": 0.7,
+          "kinship": 0.21851184897904985,
+          "unchanged": 965,
+          "crossovers": 1239
+        }
+      }
+    },
+    {
+      "scenario": "shift",
+      "seed": 3104,
+      "baseline": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 0.6999999999999998,
+          "recovery": 0.7,
+          "kinship": 0.32490305656219914,
+          "unchanged": 1043,
+          "crossovers": 1250
+        }
+      },
+      "variant": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 0.6999999999999998,
+          "recovery": 0.7,
+          "kinship": 0.20538669841618476,
+          "unchanged": 1000,
+          "crossovers": 1250
+        }
+      }
+    },
+    {
+      "scenario": "shift",
+      "seed": 3105,
+      "baseline": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 0.6999999999999998,
+          "recovery": 0.7,
+          "kinship": 0.3299581095777191,
+          "unchanged": 1024,
+          "crossovers": 1197
+        }
+      },
+      "variant": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 0.6999999999999998,
+          "recovery": 0.7,
+          "kinship": 0.2354375876459285,
+          "unchanged": 988,
+          "crossovers": 1197
+        }
+      }
+    },
+    {
+      "scenario": "shift",
+      "seed": 3106,
+      "baseline": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 0.6999999999999998,
+          "recovery": 0.7,
+          "kinship": 0.302141025890805,
+          "unchanged": 983,
+          "crossovers": 1227
+        }
+      },
+      "variant": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 0.6999999999999998,
+          "recovery": 0.7,
+          "kinship": 0.2284942323217901,
+          "unchanged": 997,
+          "crossovers": 1227
+        }
+      }
+    },
+    {
+      "scenario": "shift",
+      "seed": 3107,
+      "baseline": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 0.6999999999999998,
+          "recovery": 0.7,
+          "kinship": 0.33207915623714906,
+          "unchanged": 969,
+          "crossovers": 1199
+        }
+      },
+      "variant": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 0.6999999999999998,
+          "recovery": 0.7,
+          "kinship": 0.24206177304206028,
+          "unchanged": 950,
+          "crossovers": 1199
+        }
+      }
+    },
+    {
+      "scenario": "shift",
+      "seed": 3108,
+      "baseline": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 0.6999999999999998,
+          "recovery": 0.7,
+          "kinship": 0.307122279524902,
+          "unchanged": 1006,
+          "crossovers": 1234
+        }
+      },
+      "variant": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 0.6999999999999998,
+          "recovery": 0.7,
+          "kinship": 0.23668026844442264,
+          "unchanged": 1011,
+          "crossovers": 1234
+        }
+      }
+    },
+    {
+      "scenario": "shift",
+      "seed": 3109,
+      "baseline": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 0.6999999999999998,
+          "recovery": 0.7,
+          "kinship": 0.30196954686677585,
+          "unchanged": 1039,
+          "crossovers": 1253
+        }
+      },
+      "variant": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 0.6999999999999998,
+          "recovery": 0.7,
+          "kinship": 0.21755431983972057,
+          "unchanged": 1034,
+          "crossovers": 1253
+        }
+      }
+    },
+    {
+      "scenario": "shift",
+      "seed": 3110,
+      "baseline": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 0.6999999999999998,
+          "recovery": 0.7,
+          "kinship": 0.3054470113386902,
+          "unchanged": 1017,
+          "crossovers": 1233
+        }
+      },
+      "variant": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 0.6999999999999998,
+          "recovery": 0.7,
+          "kinship": 0.2485096364652759,
+          "unchanged": 1038,
+          "crossovers": 1233
+        }
+      }
+    },
+    {
+      "scenario": "shift",
+      "seed": 3111,
+      "baseline": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 0.6999999999999998,
+          "recovery": 0.7,
+          "kinship": 0.320536619943469,
+          "unchanged": 1067,
+          "crossovers": 1279
+        }
+      },
+      "variant": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 0.6999999999999998,
+          "recovery": 0.7,
+          "kinship": 0.23288169597594308,
+          "unchanged": 1049,
+          "crossovers": 1279
+        }
+      }
+    },
+    {
+      "scenario": "shift",
+      "seed": 3112,
+      "baseline": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 0.6999999999999998,
+          "recovery": 0.7,
+          "kinship": 0.29458662536679536,
+          "unchanged": 1043,
+          "crossovers": 1257
+        }
+      },
+      "variant": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 0.6999999999999998,
+          "recovery": 0.7,
+          "kinship": 0.22954860735642402,
+          "unchanged": 1028,
+          "crossovers": 1257
+        }
+      }
+    },
+    {
+      "scenario": "shift",
+      "seed": 3113,
+      "baseline": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 0.6999999999999998,
+          "recovery": 0.7,
+          "kinship": 0.3022544445193768,
+          "unchanged": 1017,
+          "crossovers": 1261
+        }
+      },
+      "variant": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 0.6999999999999998,
+          "recovery": 0.7,
+          "kinship": 0.23966419382592674,
+          "unchanged": 999,
+          "crossovers": 1261
+        }
+      }
+    },
+    {
+      "scenario": "shift",
+      "seed": 3114,
+      "baseline": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 0.6999999999999998,
+          "recovery": 0.7,
+          "kinship": 0.33628777381481695,
+          "unchanged": 1030,
+          "crossovers": 1245
+        }
+      },
+      "variant": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 0.6999999999999998,
+          "recovery": 0.7,
+          "kinship": 0.23114661072846515,
+          "unchanged": 985,
+          "crossovers": 1245
+        }
+      }
+    },
+    {
+      "scenario": "shift",
+      "seed": 3115,
+      "baseline": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 0.6999999999999998,
+          "recovery": 0.7,
+          "kinship": 0.31875776274090334,
+          "unchanged": 978,
+          "crossovers": 1181
+        }
+      },
+      "variant": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 0.6999999999999998,
+          "recovery": 0.7,
+          "kinship": 0.23786865164171372,
+          "unchanged": 964,
+          "crossovers": 1181
+        }
+      }
+    },
+    {
+      "scenario": "shift",
+      "seed": 3116,
+      "baseline": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 0.6999999999999998,
+          "recovery": 0.7,
+          "kinship": 0.3186556426079895,
+          "unchanged": 1083,
+          "crossovers": 1253
+        }
+      },
+      "variant": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 0.6999999999999998,
+          "recovery": 0.7,
+          "kinship": 0.23245429810649326,
+          "unchanged": 1063,
+          "crossovers": 1253
+        }
+      }
+    },
+    {
+      "scenario": "shift",
+      "seed": 3117,
+      "baseline": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 0.6999999999999998,
+          "recovery": 0.7,
+          "kinship": 0.31666445984940206,
+          "unchanged": 1031,
+          "crossovers": 1226
+        }
+      },
+      "variant": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 0.6999999999999998,
+          "recovery": 0.7,
+          "kinship": 0.23147197035827372,
+          "unchanged": 995,
+          "crossovers": 1226
+        }
+      }
+    },
+    {
+      "scenario": "shift",
+      "seed": 3118,
+      "baseline": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 0.6999999999999998,
+          "recovery": 0.7,
+          "kinship": 0.315163623052436,
+          "unchanged": 1017,
+          "crossovers": 1231
+        }
+      },
+      "variant": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 0.6999999999999998,
+          "recovery": 0.7,
+          "kinship": 0.24559912026182346,
+          "unchanged": 993,
+          "crossovers": 1231
+        }
+      }
+    },
+    {
+      "scenario": "shift",
+      "seed": 3119,
+      "baseline": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 0.6999999999999998,
+          "recovery": 0.7,
+          "kinship": 0.327478368591455,
+          "unchanged": 1014,
+          "crossovers": 1223
+        }
+      },
+      "variant": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 0.6999999999999998,
+          "recovery": 0.7,
+          "kinship": 0.23594492003547934,
+          "unchanged": 1004,
+          "crossovers": 1223
+        }
+      }
+    },
+    {
+      "scenario": "shift",
+      "seed": 3120,
+      "baseline": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 0.6999999999999998,
+          "recovery": 0.7,
+          "kinship": 0.31010156740979744,
+          "unchanged": 1064,
+          "crossovers": 1238
+        }
+      },
+      "variant": {
+        "endpoint": {
+          "occupancy": 1.0,
+          "quality": 0.6999999999999998,
+          "recovery": 0.7,
+          "kinship": 0.24190486212104867,
+          "unchanged": 1034,
+          "crossovers": 1238
+        }
+      }
+    }
+  ],
+  "endpoints": {
+    "static": {
+      "occupancy": {
+        "baseline_mean": 1.9,
+        "variant_mean": 1.9625,
+        "mean_delta": 0.0625,
+        "median_delta": 0.0,
+        "positive": 3,
+        "zero": 15,
+        "negative": 2
+      },
+      "quality": {
+        "baseline_mean": 1.0,
+        "variant_mean": 1.0,
+        "mean_delta": 0.0,
+        "median_delta": 0.0,
+        "positive": 0,
+        "zero": 20,
+        "negative": 0
+      },
+      "recovery": {
+        "baseline_mean": 1.0,
+        "variant_mean": 1.0,
+        "mean_delta": 0.0,
+        "median_delta": 0.0,
+        "positive": 0,
+        "zero": 20,
+        "negative": 0
+      },
+      "kinship": {
+        "baseline_mean": 0.31336630683947747,
+        "variant_mean": 0.23027377458448925,
+        "mean_delta": -0.08309253225498817,
+        "median_delta": -0.08274109106337832,
+        "positive": 0,
+        "zero": 0,
+        "negative": 20
+      },
+      "unchanged": {
+        "baseline_mean": 958.0,
+        "variant_mean": 904.05,
+        "mean_delta": -53.95,
+        "median_delta": -34.0,
+        "positive": 4,
+        "zero": 0,
+        "negative": 16
+      },
+      "crossovers": {
+        "baseline_mean": 1234.35,
+        "variant_mean": 1234.35,
+        "mean_delta": 0.0,
+        "median_delta": 0.0,
+        "positive": 0,
+        "zero": 20,
+        "negative": 0
+      }
+    },
+    "shift": {
+      "occupancy": {
+        "baseline_mean": 1.0,
+        "variant_mean": 1.0,
+        "mean_delta": 0.0,
+        "median_delta": 0.0,
+        "positive": 0,
+        "zero": 20,
+        "negative": 0
+      },
+      "quality": {
+        "baseline_mean": 0.6999999999999997,
+        "variant_mean": 0.6999999999999997,
+        "mean_delta": 0.0,
+        "median_delta": 0.0,
+        "positive": 0,
+        "zero": 20,
+        "negative": 0
+      },
+      "recovery": {
+        "baseline_mean": 0.6999999999999998,
+        "variant_mean": 0.6999999999999998,
+        "mean_delta": 0.0,
+        "median_delta": 0.0,
+        "positive": 0,
+        "zero": 20,
+        "negative": 0
+      },
+      "kinship": {
+        "baseline_mean": 0.31495680822656535,
+        "variant_mean": 0.2318139778937626,
+        "mean_delta": -0.08314283033280272,
+        "median_delta": -0.08480385825909181,
+        "positive": 0,
+        "zero": 0,
+        "negative": 20
+      },
+      "unchanged": {
+        "baseline_mean": 1023.25,
+        "variant_mean": 1005.15,
+        "mean_delta": -18.1,
+        "median_delta": -18.5,
+        "positive": 3,
+        "zero": 0,
+        "negative": 17
+      },
+      "crossovers": {
+        "baseline_mean": 1234.35,
+        "variant_mean": 1234.35,
+        "mean_delta": 0.0,
+        "median_delta": 0.0,
+        "positive": 0,
+        "zero": 20,
+        "negative": 0
+      }
+    }
+  },
+  "gates": {
+    "static": {
+      "occupancy_gain": false,
+      "paired_occupancy": false,
+      "quality": true,
+      "recovery": true,
+      "kinship_lower": true
+    },
+    "shift": {
+      "occupancy_gain": false,
+      "paired_occupancy": false,
+      "quality": true,
+      "recovery": true,
+      "kinship_lower": true
+    }
+  },
+  "advance": false,
+  "full_report_sha256": "aac3ffa52822c54047679fe9f899d9ad28eb44e3c89d29d2fbbee606e9405f49"
+}
